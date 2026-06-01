@@ -1,0 +1,13 @@
+<div class="todo-container">
+  <h1>📝 Todo List</h1>
+  <ul>
+    @for (todo of todos; track todo.id) {
+      <li [class.completed]="todo.completed">
+        <input type="checkbox" [checked]="todo.completed" disabled />
+        <span>{{ todo.title }}</span>
+      </li>
+    } @empty {
+      <li class="empty">No todos yet!</li>
+    }
+  </ul>
+</div>

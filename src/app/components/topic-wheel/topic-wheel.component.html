@@ -1,0 +1,101 @@
+<div class="topic-wheel-container">
+  <h1>🎯 Topic Picker Wheel</h1>
+
+  <div class="layout">
+    <!-- Participants Panel -->
+    <div class="panel">
+      <h2>👥 Participants</h2>
+      <div class="add-topic">
+        <input
+          type="text"
+          placeholder="Add a participant..."
+          [ngModel]="newParticipant()"
+          (ngModelChange)="newParticipant.set($event)"
+          (keyup.enter)="addParticipant()"
+          [disabled]="spinning()"
+        />
+        <button (click)="addParticipant()" [disabled]="spinning()">Add</button>
+      </div>
+      <ul class="topic-list">
+        @for (name of participants(); track name; let i = $index) {
+          <li>
+            <span class="participant-icon">👤</span>
+            {{ name }}
+            <button class="remove-btn" (click)="removeParticipant(i)" [disabled]="spinning()">✕</button>
+          </li>
+        }
+      </ul>
+      @if (participants().length === 0) {
+        <p class="empty-hint">Add participants to assign topics</p>
+      }
+      <label class="toggle-option">
+        <input
+          type="checkbox"
+          [checked]="removeParticipantAfterPick()"
+          (change)="removeParticipantAfterPick.set(!removeParticipantAfterPick())"
+        />
+        Remove after picked
+      </label>
+    </div>
+
+    <!-- Wheel Panel -->
+    <div class="wheel-panel">
+      <div class="canvas-wrapper">
+        <canvas #wheelCanvas width="400" height="400"></canvas>
+      </div>
+      <button class="spin-btn" (click)="spin()" [disabled]="spinning() || topics().length < 2">
+        {{ spinning() ? 'Spinning...' : '🎰 Spin the Wheel!' }}
+      </button>
+
+      @if (selectedTopic()) {
+        <div class="result">
+          <span>🎉</span>
+          <p>Topic: <strong>{{ selectedTopic() }}</strong></p>
+          <p>Presenter: <strong>{{ selectedParticipant() }}</strong></p>
+        </div>
+      }
+    </div>
+
+    <!-- Picked Topics Panel -->
+    @if (pickedTopics().length) {
+      <div class="panel picked-panel">
+        <h2>✅ Assigned ({{ pickedTopics().length }})</h2>
+        <ol class="picked-list">
+          @for (item of pickedTopics(); track item.topic; let i = $index) {
+            <li>
+              <span class="pick-number">{{ i + 1 }}</span>
+              <div>
+                <strong>{{ item.topic }}</strong>
+                <span class="pick-presenter">👤 {{ item.participant }}</span>
+              </div>
+            </li>
+          }
+        </ol>
+      </div>
+    }
+  </div>
+
+  <!-- Topics Management (bottom) -->
+  <div class="panel topics-bottom">
+    <h2>📋 Topics in Wheel ({{ topics().length }})</h2>
+    <div class="add-topic">
+      <input
+        type="text"
+        placeholder="Add a topic..."
+        [ngModel]="newTopic()"
+        (ngModelChange)="newTopic.set($event)"
+        (keyup.enter)="addTopic()"
+        [disabled]="spinning()"
+      />
+      <button (click)="addTopic()" [disabled]="spinning()">Add</button>
+    </div>
+    <div class="topics-grid">
+      @for (topic of topics(); track topic; let i = $index) {
+        <span class="topic-chip" [style.background]="colors[i % colors.length]">
+          {{ topic }}
+          <button class="chip-remove" (click)="removeTopic(i)" [disabled]="spinning()">✕</button>
+        </span>
+      }
+    </div>
+  </div>
+</div>
