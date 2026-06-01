@@ -1,30 +1,65 @@
-# AngularTodoApp
+# 🎯 Topic Picker Wheel
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.12.
+An interactive spinning wheel app built with **Angular** to randomly select topics and assign them to participants. Perfect for team meetings, study groups, or any scenario where you need to randomly assign topics to people.
 
-## Development server
+![Angular](https://img.shields.io/badge/Angular-21-red) ![TypeScript](https://img.shields.io/badge/TypeScript-5-blue) ![License](https://img.shields.io/badge/License-MIT-green)
 
-To start a local development server, run:
+## Features
+
+- 🎡 **Spinning Wheel** — Animated canvas-based wheel with smooth ease-out spin animation
+- 📋 **GoF Design Patterns** — Pre-loaded with all 23 Gang of Four design patterns (Creational, Structural, Behavioral)
+- 👥 **Participant Management** — Add participants who get randomly assigned to topics when the wheel spins
+- ✅ **Assignment Tracking** — Picked topics and their assigned presenters are tracked in a list
+- ➕ **Add/Remove Topics** — Dynamically add or remove topics from the wheel
+- 🔄 **Reusable Participants** — Toggle option to keep or remove participants after being picked
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18+)
+- npm
+
+### Installation
+
+```bash
+npm install
+```
+
+### Development server
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Open your browser at `http://localhost:4200/`. The app will auto-reload on file changes.
 
-## Code scaffolding
+## How It Works
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+1. **Add participants** in the left panel
+2. **Click "Spin the Wheel!"** to randomly select a topic
+3. A **random participant** is assigned to present the selected topic
+4. The topic is removed from the wheel and added to the **Assigned** list
+5. Toggle **"Remove after picked"** to control whether participants are reused
 
-```bash
-ng generate component component-name
+## Project Structure
+
+```
+src/app/
+├── components/
+│   └── topic-wheel/
+│       ├── topic-wheel.component.ts    # Main wheel logic & animation
+│       ├── topic-wheel.component.html  # Template with panels
+│       └── topic-wheel.component.css   # Styling
+├── app.ts                              # Root component
+└── app.config.ts                       # App configuration
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Built With
 
-```bash
-ng generate --help
-```
+- [Angular](https://angular.dev/) — Web framework
+- HTML Canvas — Wheel rendering & animation
+- TypeScript — Type-safe development
 
 ## Building
 
